@@ -1,0 +1,5 @@
+backend/.env
+.vscode
+Milestones
+frontend/node_modules
+__pycache/
