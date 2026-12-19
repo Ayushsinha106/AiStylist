@@ -2,7 +2,6 @@
 
 An AI-powered shopping assistant that recommends products from the catalog using **RAG (Retrieval-Augmented Generation)**, vector embeddings, and personalized ranking.
 
-![AI Stylist Agent Demo](https://github.com/Ayushsinha106/AiStylist/blob/main/backend/app/static/chatImage.png)
 
 ## How It Works
 
@@ -44,4 +43,18 @@ An AI-powered shopping assistant that recommends products from the catalog using
    npm run start
    ```
 
-6. We already have dummy products db and embeddings in the backend, so you can start chatting with the AI Stylist Agent right away! Just register a new account.
+6. To Login as a Retailer, use the following credentials:
+
+   ```
+   Email: fashionhub@demo.com
+   Password: 12345678
+   ```
+
+7. We already have dummy products db and embeddings in the backend, so you can start chatting with the AI Stylist Agent right away! Just register a new account.
+
+# Screenshots
+
+![AI Stylist Customer Page Demo](https://github.com/Ayushsinha106/AiStylist/blob/main/backend/app/static/CustomerHomePage.png)
+![AI Stylist Agent Chat Demo](https://github.com/Ayushsinha106/AiStylist/blob/main/backend/app/static/chatImage.png)
+![AI Stylist Retailer Home Page Demo](https://github.com/Ayushsinha106/AiStylist/blob/main/backend/app/static/RetailerHomePage.png)
+![AI Stylist Product Insights Demo](https://github.com/Ayushsinha106/AiStylist/blob/main/backend/app/static/ProductInsights.png)

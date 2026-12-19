@@ -38,7 +38,7 @@ try:
     groq_api_key = os.getenv("GROQ_API_KEY")
     if groq_api_key:
         llm = ChatGroq(
-            model="llama-3.1-8b-instant",
+            model="openai/gpt-oss-120b",
             temperature=0.3, 
             max_tokens=1024,
             groq_api_key=groq_api_key
