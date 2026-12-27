@@ -1,4 +1,4 @@
-const API_BASE_URL = "http://localhost:8000";
+const API_BASE_URL = "https://aistylist-fuoi.onrender.com/";
 
 // Get auth token from localStorage
 const getAuthToken = () => {
@@ -35,10 +35,13 @@ export const cartAPI = {
   },
 
   updateQuantity: async (cartItemId, quantity) => {
-    const response = await fetch(`${API_BASE_URL}/cart/${cartItemId}?quantity=${quantity}`, {
-      method: "PUT",
-      headers: getHeaders(),
-    });
+    const response = await fetch(
+      `${API_BASE_URL}/cart/${cartItemId}?quantity=${quantity}`,
+      {
+        method: "PUT",
+        headers: getHeaders(),
+      },
+    );
     if (!response.ok) throw new Error("Failed to update cart");
     return response.json();
   },
@@ -79,13 +82,17 @@ export const ordersAPI = {
       headers: getHeaders(),
       body: JSON.stringify(orderData),
     });
-    
+
     if (!response.ok) {
-      const errorData = await response.json().catch(() => ({ detail: "Failed to create order" }));
+      const errorData = await response
+        .json()
+        .catch(() => ({ detail: "Failed to create order" }));
       console.error("Order creation failed:", response.status, errorData);
-      throw new Error(errorData.detail || `Failed to create order (${response.status})`);
+      throw new Error(
+        errorData.detail || `Failed to create order (${response.status})`,
+      );
     }
-    
+
     const result = await response.json();
     console.log("Order created successfully:", result);
     return result;
@@ -161,9 +168,12 @@ export const agentAPI = {
   },
 
   getChatHistory: async (userId) => {
-    const response = await fetch(`${API_BASE_URL}/agent/chat/history/${userId}`, {
-      headers: getHeaders(),
-    });
+    const response = await fetch(
+      `${API_BASE_URL}/agent/chat/history/${userId}`,
+      {
+        headers: getHeaders(),
+      },
+    );
     if (!response.ok) throw new Error("Failed to fetch chat history");
     return response.json();
   },
@@ -192,10 +202,13 @@ export const agentAPI = {
   },
 
   deleteSession: async (sessionId) => {
-    const response = await fetch(`${API_BASE_URL}/agent/sessions/${sessionId}`, {
-      method: "DELETE",
-      headers: getHeaders(),
-    });
+    const response = await fetch(
+      `${API_BASE_URL}/agent/sessions/${sessionId}`,
+      {
+        method: "DELETE",
+        headers: getHeaders(),
+      },
+    );
     if (!response.ok) throw new Error("Failed to delete chat session");
     return response.json();
   },
@@ -207,7 +220,7 @@ export const authAPI = {
     const token = getAuthToken();
     if (!token) return null;
     try {
-      const payload = JSON.parse(atob(token.split('.')[1]));
+      const payload = JSON.parse(atob(token.split(".")[1]));
       return parseInt(payload.sub);
     } catch (error) {
       console.error("Error decoding token:", error);
@@ -218,7 +231,12 @@ export const authAPI = {
 
 // Products API
 export const productsAPI = {
-  searchProducts: async (query = "", category = null, minPrice = null, maxPrice = null) => {
+  searchProducts: async (
+    query = "",
+    category = null,
+    minPrice = null,
+    maxPrice = null,
+  ) => {
     const params = new URLSearchParams();
     if (query) params.append("q", query);
     if (category) params.append("category", category);
@@ -227,7 +245,7 @@ export const productsAPI = {
 
     const url = `${API_BASE_URL}/products/search?${params.toString()}`;
     console.log("Search URL:", url);
-    
+
     const response = await fetch(url, {
       headers: getHeaders(),
     });
@@ -248,9 +266,12 @@ export const productsAPI = {
   },
 
   getPriceHistory: async (productId) => {
-    const response = await fetch(`${API_BASE_URL}/products/${productId}/price-history`, {
-      headers: getHeaders(),
-    });
+    const response = await fetch(
+      `${API_BASE_URL}/products/${productId}/price-history`,
+      {
+        headers: getHeaders(),
+      },
+    );
     if (!response.ok) throw new Error("Failed to fetch price history");
     return response.json();
   },
@@ -261,7 +282,7 @@ export const productsAPI = {
       {
         method: "PATCH",
         headers: getHeaders(),
-      }
+      },
     );
     if (!response.ok) throw new Error("Failed to update product");
     return response.json();
@@ -282,16 +303,21 @@ export const reviewsAPI = {
       }),
     });
     if (!response.ok) {
-      const errorData = await response.json().catch(() => ({ detail: "Failed to create review" }));
+      const errorData = await response
+        .json()
+        .catch(() => ({ detail: "Failed to create review" }));
       throw new Error(errorData.detail || "Failed to create review");
     }
     return response.json();
   },
 
   getProductReviews: async (productId) => {
-    const response = await fetch(`${API_BASE_URL}/reviews/product/${productId}`, {
-      headers: getHeaders(),
-    });
+    const response = await fetch(
+      `${API_BASE_URL}/reviews/product/${productId}`,
+      {
+        headers: getHeaders(),
+      },
+    );
     if (!response.ok) {
       if (response.status === 404) return []; // No reviews yet
       throw new Error("Failed to fetch reviews");
@@ -300,9 +326,12 @@ export const reviewsAPI = {
   },
 
   checkCustomerReview: async (productId, customerId) => {
-    const response = await fetch(`${API_BASE_URL}/reviews/check/${productId}/${customerId}`, {
-      headers: getHeaders(),
-    });
+    const response = await fetch(
+      `${API_BASE_URL}/reviews/check/${productId}/${customerId}`,
+      {
+        headers: getHeaders(),
+      },
+    );
     if (!response.ok) {
       throw new Error("Failed to check review status");
     }
@@ -310,9 +339,12 @@ export const reviewsAPI = {
   },
 
   getReviewSummary: async (productId) => {
-    const response = await fetch(`${API_BASE_URL}/reviews/summary/${productId}`, {
-      headers: getHeaders(),
-    });
+    const response = await fetch(
+      `${API_BASE_URL}/reviews/summary/${productId}`,
+      {
+        headers: getHeaders(),
+      },
+    );
     if (!response.ok) {
       throw new Error("Failed to generate AI review summary");
     }
