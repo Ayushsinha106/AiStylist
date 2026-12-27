@@ -34,13 +34,19 @@ Base.metadata.create_all(bind=engine)
 app = FastAPI(title="AI Stylist Backend")
 
 # Configure CORS - MUST be before mounting static files
+ALLOWED_ORIGINS = [
+    "https://ai-stylist-mauve.vercel.app",
+    "http://localhost:3000",
+]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=ALLOWED_ORIGINS,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
 
 # Mount static files directory
 static_dir = Path(__file__).parent / "static"

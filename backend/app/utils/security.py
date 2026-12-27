@@ -44,20 +44,25 @@ async def get_current_user(token: str = Depends(oauth2_scheme), db: Session = De
     )
     try:
         payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
-        
+
         # Your auth.py uses "sub" to store the user_id
-        user_id: str = payload.get("sub") 
-        if user_id is None:
+        user_id_raw = payload.get("sub")
+        if user_id_raw is None:
             raise credentials_exception
-            
-        # We validate the token data against our new TokenData schema
-        token_data = TokenData(user_id=user_id) 
+
+        try:
+            user_id_int = int(user_id_raw)
+        except (TypeError, ValueError):
+            raise credentials_exception
+
+        # We validate the token data against our TokenData schema
+        token_data = TokenData(user_id=str(user_id_raw))
 
     except JWTError:
         raise credentials_exception
-    
-    # Fetch the user from the DB using the user_id from the token
-    user = db.query(User).filter(User.id == token_data.user_id).first()
+
+    # Fetch the user from the DB using the integer user_id
+    user = db.query(User).filter(User.id == user_id_int).first()
     if user is None:
         raise credentials_exception
     return user
