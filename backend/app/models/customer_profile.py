@@ -1,4 +1,4 @@
-from sqlalchemy import Column, String, Float, ForeignKey, String
+from sqlalchemy import Column, String, Float, ForeignKey, String, Integer
 from sqlalchemy.dialects.postgresql import UUID
 from app.database.connection import Base
 from app.models.user import User
@@ -7,7 +7,7 @@ from sqlalchemy.orm import relationship
 class CustomerProfile(Base):
     __tablename__ = "customer_profile"
 
-    user_id = Column(String, ForeignKey("users.id"), primary_key=True, unique=True, nullable=False)
+    user_id = Column(Integer, ForeignKey("users.id"), primary_key=True, unique=True, nullable=False)
     name = Column(String, nullable=True)
     age = Column(String, nullable=True)
     gender = Column(String, nullable=True)

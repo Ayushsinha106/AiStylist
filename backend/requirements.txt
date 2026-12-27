@@ -104,3 +104,6 @@ websockets==15.0.1
 langchain_chroma
 langchain-groq
 langchain-core
+langchain_postgres
+psycopg[binary]
+pgvector

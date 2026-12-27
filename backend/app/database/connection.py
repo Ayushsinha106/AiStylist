@@ -1,20 +1,34 @@
-from sqlalchemy import create_engine
-from sqlalchemy.ext.declarative import declarative_base
-from sqlalchemy.orm import sessionmaker
 import os
+from dotenv import load_dotenv
+from sqlalchemy import create_engine
+from sqlalchemy.orm import declarative_base, sessionmaker
+
+# Load backend/.env if present (does not override already-exported env vars)
+load_dotenv()
 
 # ---------------------------------------------------------
 # Database URL Configuration
 # ---------------------------------------------------------
-DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./ai_stylist.db")  # fallback to SQLite for local testing
+DATABASE_URL = os.getenv("DATABASE_URL")
+if not DATABASE_URL:
+    raise RuntimeError(
+        "DATABASE_URL is not set. Export it in your shell or add it to backend/.env "
+        "(e.g., postgresql+psycopg://...sslmode=require)."
+    )
+
+# SQLAlchemy 2.x + psycopg3 driver prefix
+if DATABASE_URL.startswith("postgresql://"):
+    DATABASE_URL = DATABASE_URL.replace("postgresql://", "postgresql+psycopg://", 1)
 
 # ---------------------------------------------------------
 # SQLAlchemy Engine and Session setup
 # ---------------------------------------------------------
-engine = create_engine(
-    DATABASE_URL,
-    connect_args={"check_same_thread": False} if "sqlite" in DATABASE_URL else {}
-)
+is_sqlite = DATABASE_URL.startswith("sqlite")
+engine_kwargs = {"pool_pre_ping": True}
+if is_sqlite:
+    engine_kwargs["connect_args"] = {"check_same_thread": False}
+
+engine = create_engine(DATABASE_URL, **engine_kwargs)
 
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
