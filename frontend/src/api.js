@@ -1,4 +1,4 @@
-const API_BASE_URL = "https://aistylist-fuoi.onrender.com/";
+const API_BASE_URL = "https://aistylist-fuoi.onrender.com";
 
 // Get auth token from localStorage
 const getAuthToken = () => {
