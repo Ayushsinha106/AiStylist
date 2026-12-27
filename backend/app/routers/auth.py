@@ -62,3 +62,11 @@ def login(data: LoginSchema, db: Session = Depends(get_db)):
 
     token = create_access_token({"sub": str(user.id), "role": user.role.value})
     return TokenResponse(access_token=token)
+
+@auth_router.get("/cron", description="Endpoint to trigger a cron job for scheduled tasks",
+responses={
+        200: {"description": "Cron job executed successfully."},
+        500: {"description": "Internal server error."}
+    })
+def cron():
+    return "Cron job executed successfully"
