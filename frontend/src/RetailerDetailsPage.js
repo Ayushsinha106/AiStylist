@@ -125,14 +125,17 @@ function RetailerDetailsPageContent() {
 
     try {
       // 3. Call API
-      const response = await fetch("http://localhost:8000/retailer/profile", {
-        method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
+      const response = await fetch(
+        "https://aistylist-fuoi.onrender.com/retailer/profile",
+        {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify(payload),
         },
-        body: JSON.stringify(payload),
-      });
+      );
 
       const data = await response.json();
 
@@ -158,7 +161,7 @@ function RetailerDetailsPageContent() {
       <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
         <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20"></div>
       </div>
-      
+
       {/* Navbar */}
       <div className="relative z-10 flex-shrink-0 border-b border-zinc-800 bg-zinc-950/80 backdrop-blur-lg">
         <div className="container mx-auto px-4 py-3">
@@ -170,8 +173,18 @@ function RetailerDetailsPageContent() {
               asChild
             >
               <Link to="/RetailerProfile">
-                <svg className="w-4 h-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                <svg
+                  className="w-4 h-4 mr-1"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M10 19l-7-7m0 0l7-7m-7 7h18"
+                  />
                 </svg>
                 Back
               </Link>

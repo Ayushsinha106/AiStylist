@@ -78,9 +78,7 @@ const CardContent = ({ className = "", children, ...props }) => (
 // --- Helper Component for Profile ---
 const DetailRow = ({ label, value }) => (
   <div className="flex justify-between py-2 text-sm border-b border-zinc-800/50 last:border-0">
-    <span className="text-zinc-400">
-      {label}
-    </span>
+    <span className="text-zinc-400">{label}</span>
     <span className="font-semibold text-zinc-100">{value || "-"}</span>
   </div>
 );
@@ -104,13 +102,16 @@ function RetailerProfilePageContent() {
       }
 
       try {
-        const response = await fetch("http://localhost:8000/retailer/profile", {
-          method: "GET",
-          headers: {
-            Authorization: `Bearer ${token}`,
-            "Content-Type": "application/json",
+        const response = await fetch(
+          "https://aistylist-fuoi.onrender.com/retailer/profile",
+          {
+            method: "GET",
+            headers: {
+              Authorization: `Bearer ${token}`,
+              "Content-Type": "application/json",
+            },
           },
-        });
+        );
 
         if (!response.ok) {
           throw new Error("Failed to fetch profile data");
@@ -155,7 +156,7 @@ function RetailerProfilePageContent() {
       <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
         <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20"></div>
       </div>
-      
+
       {/* Navbar */}
       <div className="relative z-10 flex-shrink-0 border-b border-zinc-800 bg-zinc-950/80 backdrop-blur-lg">
         <div className="container mx-auto px-4 py-3">
@@ -167,8 +168,18 @@ function RetailerProfilePageContent() {
               asChild
             >
               <Link to="/RetailerPortal">
-                <svg className="w-4 h-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                <svg
+                  className="w-4 h-4 mr-1"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M10 19l-7-7m0 0l7-7m-7 7h18"
+                  />
                 </svg>
                 Home
               </Link>
@@ -183,11 +194,21 @@ function RetailerProfilePageContent() {
               onClick={() => {
                 localStorage.removeItem("token");
                 localStorage.removeItem("access_token");
-                window.location.href = '/';
+                window.location.href = "/";
               }}
             >
-              <svg className="w-4 h-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+              <svg
+                className="w-4 h-4 mr-1"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
+                />
               </svg>
               Logout
             </Button>
@@ -206,10 +227,25 @@ function RetailerProfilePageContent() {
                   <CardTitle className="text-2xl bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent font-bold">
                     Store Information
                   </CardTitle>
-                  <Button asChild variant="outline" size="sm" className="border-zinc-700 hover:border-blue-500/50 hover:bg-zinc-800">
+                  <Button
+                    asChild
+                    variant="outline"
+                    size="sm"
+                    className="border-zinc-700 hover:border-blue-500/50 hover:bg-zinc-800"
+                  >
                     <Link to="/RetailerDetails">
-                      <svg className="w-4 h-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                      <svg
+                        className="w-4 h-4 mr-1"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
+                        />
                       </svg>
                       Edit
                     </Link>

@@ -1,15 +1,15 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import { 
-  User, 
-  MapPin, 
-  Ruler, 
-  Save, 
-  ArrowLeft, 
-  Loader2, 
-  Phone, 
+import {
+  User,
+  MapPin,
+  Ruler,
+  Save,
+  ArrowLeft,
+  Loader2,
+  Phone,
   Calendar,
-  Navigation
+  Navigation,
 } from "lucide-react";
 
 // --- UI COMPONENTS ---
@@ -24,7 +24,8 @@ const Button = ({
 }) => {
   const { asChild, ...restProps } = props;
   const variants = {
-    default: "bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-500 hover:to-blue-400 text-white shadow-lg hover:shadow-blue-500/50 hover:scale-[1.02]",
+    default:
+      "bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-500 hover:to-blue-400 text-white shadow-lg hover:shadow-blue-500/50 hover:scale-[1.02]",
     outline: "border border-zinc-700 hover:bg-zinc-800 hover:text-zinc-50",
     ghost: "hover:bg-zinc-800/50 text-zinc-400 hover:text-white",
   };
@@ -46,9 +47,7 @@ const Button = ({
 
   return (
     <button className={classes} disabled={isLoading} {...restProps}>
-      {isLoading ? (
-        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-      ) : null}
+      {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
       {children}
     </button>
   );
@@ -56,7 +55,9 @@ const Button = ({
 
 const InputGroup = ({ icon: Icon, label, className = "", ...props }) => (
   <div className={`space-y-0.5 ${className}`}>
-    {label && <label className="text-xs font-medium text-zinc-300">{label}</label>}
+    {label && (
+      <label className="text-xs font-medium text-zinc-300">{label}</label>
+    )}
     <div className="relative group">
       <div className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500 group-focus-within:text-blue-400 transition-colors">
         <Icon className="h-4 w-4" />
@@ -69,9 +70,17 @@ const InputGroup = ({ icon: Icon, label, className = "", ...props }) => (
   </div>
 );
 
-const SelectGroup = ({ icon: Icon, label, options = [], className = "", ...props }) => (
+const SelectGroup = ({
+  icon: Icon,
+  label,
+  options = [],
+  className = "",
+  ...props
+}) => (
   <div className={`space-y-0.5 ${className}`}>
-    {label && <label className="text-xs font-medium text-zinc-300">{label}</label>}
+    {label && (
+      <label className="text-xs font-medium text-zinc-300">{label}</label>
+    )}
     <div className="relative group">
       <div className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500 group-focus-within:text-blue-400 transition-colors">
         <Icon className="h-4 w-4" />
@@ -81,13 +90,29 @@ const SelectGroup = ({ icon: Icon, label, options = [], className = "", ...props
         {...props}
       >
         {options.map((opt) => (
-          <option key={opt.value} value={opt.value} className="bg-zinc-900 text-zinc-100">
+          <option
+            key={opt.value}
+            value={opt.value}
+            className="bg-zinc-900 text-zinc-100"
+          >
             {opt.label}
           </option>
         ))}
       </select>
       <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-zinc-500">
-        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" /></svg>
+        <svg
+          className="w-4 h-4"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth="2"
+            d="M19 9l-7 7-7-7"
+          />
+        </svg>
       </div>
     </div>
   </div>
@@ -131,13 +156,16 @@ export default function CustomerDetailsPage() {
       if (!token) return;
 
       try {
-        const response = await fetch("http://localhost:8000/customer/profile", {
-          method: "GET",
-          headers: {
-            Authorization: `Bearer ${token}`,
-            "Content-Type": "application/json",
+        const response = await fetch(
+          "https://aistylist-fuoi.onrender.com/customer/profile",
+          {
+            method: "GET",
+            headers: {
+              Authorization: `Bearer ${token}`,
+              "Content-Type": "application/json",
+            },
           },
-        });
+        );
 
         if (response.ok) {
           const data = await response.json();
@@ -197,14 +225,17 @@ export default function CustomerDetailsPage() {
     };
 
     try {
-      const response = await fetch("http://localhost:8000/customer/profile", {
-        method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
+      const response = await fetch(
+        "https://aistylist-fuoi.onrender.com/customer/profile",
+        {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify(payload),
         },
-        body: JSON.stringify(payload),
-      });
+      );
 
       const data = await response.json();
 
@@ -229,7 +260,6 @@ export default function CustomerDetailsPage() {
 
   return (
     <div className="relative min-h-screen w-full bg-zinc-950 flex flex-col items-center overflow-x-hidden font-sans text-zinc-100 selection:bg-purple-500/30">
-      
       {/* --- Background Effects --- */}
       <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
         <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20"></div>
@@ -246,8 +276,18 @@ export default function CustomerDetailsPage() {
               asChild
             >
               <Link to="/CustomerProfile">
-                <svg className="w-4 h-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                <svg
+                  className="w-4 h-4 mr-1"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M10 19l-7-7m0 0l7-7m-7 7h18"
+                  />
                 </svg>
                 Back
               </Link>
@@ -263,16 +303,16 @@ export default function CustomerDetailsPage() {
       {/* --- Main Content --- */}
       <div className="relative z-10 w-full max-w-6xl px-4 py-3">
         <div className="bg-gradient-to-br from-zinc-900/80 to-zinc-950 border border-zinc-700/50 rounded-2xl shadow-xl backdrop-blur-sm p-5">
-          
           <div className="border-b border-zinc-800/50 pb-3 mb-4 text-center">
-            <h2 className="text-xl bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent font-bold mb-1">Tell Us About Yourself</h2>
+            <h2 className="text-xl bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent font-bold mb-1">
+              Tell Us About Yourself
+            </h2>
             <p className="text-zinc-400 text-xs">
               This helps our AI find your perfect fit.
             </p>
           </div>
 
           <form onSubmit={handleSave} className="space-y-4">
-            
             {/* Basic Info */}
             <div>
               <SectionHeader title="Basic Information" icon={User} />
@@ -411,25 +451,22 @@ export default function CustomerDetailsPage() {
             {/* Messages & Action */}
             <div className="pt-4 border-t border-zinc-800/50">
               {message && (
-                <div className={`mb-4 p-3 rounded-lg text-sm flex items-center gap-2 ${
-                  message.includes("Error") || message.includes("not logged") 
-                    ? "bg-red-500/10 text-red-200 border border-red-500/20" 
-                    : "bg-green-500/10 text-green-200 border border-green-500/20"
-                }`}>
+                <div
+                  className={`mb-4 p-3 rounded-lg text-sm flex items-center gap-2 ${
+                    message.includes("Error") || message.includes("not logged")
+                      ? "bg-red-500/10 text-red-200 border border-red-500/20"
+                      : "bg-green-500/10 text-green-200 border border-green-500/20"
+                  }`}
+                >
                   {message}
                 </div>
               )}
-              
-              <Button
-                type="submit"
-                className="w-full"
-                isLoading={isLoading}
-              >
+
+              <Button type="submit" className="w-full" isLoading={isLoading}>
                 {!isLoading && <Save className="w-4 h-4 mr-2" />}
                 {isLoading ? "Saving..." : "Save & Continue"}
               </Button>
             </div>
-
           </form>
         </div>
       </div>

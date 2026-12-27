@@ -245,9 +245,12 @@ const DashboardPage = ({ onNavigate }) => {
 
       try {
         console.log("Fetching dashboard stats from /orders/retailer");
-        const response = await fetch("http://localhost:8000/orders/retailer", {
-          headers: { Authorization: `Bearer ${token}` },
-        });
+        const response = await fetch(
+          "https://aistylist-fuoi.onrender.com/orders/retailer",
+          {
+            headers: { Authorization: `Bearer ${token}` },
+          },
+        );
 
         console.log("Dashboard stats response status:", response.status);
 
@@ -258,7 +261,7 @@ const DashboardPage = ({ onNavigate }) => {
           // 1. Calculate Total Sales
           const totalSales = orders.reduce(
             (sum, order) => sum + order.total,
-            0
+            0,
           );
 
           // 2. Calculate Total Orders
@@ -267,7 +270,11 @@ const DashboardPage = ({ onNavigate }) => {
           // 3. Calculate Average Order Value
           const avgOrderValue = totalOrders > 0 ? totalSales / totalOrders : 0;
 
-          console.log("Dashboard stats calculated:", { totalSales, totalOrders, avgOrderValue });
+          console.log("Dashboard stats calculated:", {
+            totalSales,
+            totalOrders,
+            avgOrderValue,
+          });
 
           setStats({
             totalSales,
@@ -276,7 +283,11 @@ const DashboardPage = ({ onNavigate }) => {
           });
         } else {
           const errorData = await response.text();
-          console.error("Failed to fetch dashboard stats:", response.status, errorData);
+          console.error(
+            "Failed to fetch dashboard stats:",
+            response.status,
+            errorData,
+          );
         }
       } catch (error) {
         console.error("Failed to fetch dashboard stats", error);
@@ -286,10 +297,10 @@ const DashboardPage = ({ onNavigate }) => {
     };
 
     fetchStats();
-    
+
     // Set up auto-refresh every 30 seconds
     const intervalId = setInterval(fetchStats, 30000);
-    
+
     return () => clearInterval(intervalId);
   }, []);
 
@@ -297,21 +308,21 @@ const DashboardPage = ({ onNavigate }) => {
     {
       id: 1,
       title: "Total Sales",
-      value: `₹${stats.totalSales.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`,
+      value: `₹${stats.totalSales.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`,
       change: "Lifetime", // Simplified for now
       changeType: "positive",
     },
     {
       id: 2,
       title: "Total Orders",
-      value: stats.totalOrders.toLocaleString('en-IN'),
+      value: stats.totalOrders.toLocaleString("en-IN"),
       change: "All time",
       changeType: "neutral",
     },
     {
       id: 3,
       title: "Avg. Order Value",
-      value: `₹${stats.avgOrderValue.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`,
+      value: `₹${stats.avgOrderValue.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`,
       change: "Per Order",
       changeType: "positive",
     },
@@ -349,8 +360,8 @@ const DashboardPage = ({ onNavigate }) => {
     return type === "positive"
       ? "text-green-400"
       : type === "negative"
-      ? "text-red-400"
-      : "text-zinc-400";
+        ? "text-red-400"
+        : "text-zinc-400";
   };
 
   return (
@@ -360,9 +371,14 @@ const DashboardPage = ({ onNavigate }) => {
       {/* Stats Cards */}
       <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
         {dashboardStats.map((stat) => (
-          <Card key={stat.id} className="bg-gradient-to-br from-zinc-900/80 to-zinc-950 border-zinc-700/50 hover:border-zinc-600 transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/10">
+          <Card
+            key={stat.id}
+            className="bg-gradient-to-br from-zinc-900/80 to-zinc-950 border-zinc-700/50 hover:border-zinc-600 transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/10"
+          >
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-medium text-zinc-400">{stat.title}</CardTitle>
+              <CardTitle className="text-sm font-medium text-zinc-400">
+                {stat.title}
+              </CardTitle>
             </CardHeader>
             <CardContent>
               {isLoading ? (
@@ -372,7 +388,9 @@ const DashboardPage = ({ onNavigate }) => {
                 </div>
               ) : (
                 <>
-                  <p className="text-3xl font-bold mb-1 bg-gradient-to-r from-zinc-50 to-zinc-300 bg-clip-text text-transparent">{stat.value}</p>
+                  <p className="text-3xl font-bold mb-1 bg-gradient-to-r from-zinc-50 to-zinc-300 bg-clip-text text-transparent">
+                    {stat.value}
+                  </p>
                   <p className={`text-xs ${getChangeColor(stat.changeType)}`}>
                     {stat.change}
                   </p>
@@ -405,7 +423,10 @@ const DashboardPage = ({ onNavigate }) => {
             </p>
             <ul className="space-y-2">
               {aiInsights.keywords.map((keyword, index) => (
-                <li key={index} className="text-zinc-300 flex items-center gap-2">
+                <li
+                  key={index}
+                  className="text-zinc-300 flex items-center gap-2"
+                >
                   <span className="w-1.5 h-1.5 bg-blue-400 rounded-full"></span>
                   {keyword}
                 </li>
@@ -413,12 +434,15 @@ const DashboardPage = ({ onNavigate }) => {
             </ul>
           </div>
           <div className="p-4 rounded-xl bg-gradient-to-r from-blue-500/10 to-purple-500/10 border border-blue-500/20">
-            <p className="font-semibold mb-2 text-purple-400">AI Recommendation:</p>
-            <p className="text-zinc-300 leading-relaxed italic">{aiInsights.response}</p>
+            <p className="font-semibold mb-2 text-purple-400">
+              AI Recommendation:
+            </p>
+            <p className="text-zinc-300 leading-relaxed italic">
+              {aiInsights.response}
+            </p>
           </div>
         </CardContent>
       </Card>
-
     </div>
   );
 };
@@ -461,21 +485,21 @@ const ProductInsightsPage = () => {
     try {
       // Call the NEW specific endpoint for structured insights
       const response = await fetch(
-        "http://localhost:8000/agent/retailer-insights",
+        "https://aistylist-fuoi.onrender.com/agent/retailer-insights",
         {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
             Authorization: `Bearer ${token}`,
           },
-        }
+        },
       );
 
       const data = await response.json();
 
       if (!response.ok) {
         throw new Error(
-          data.detail || data.error || "Failed to generate insights"
+          data.detail || data.error || "Failed to generate insights",
         );
       }
 
@@ -487,7 +511,7 @@ const ProductInsightsPage = () => {
         JSON.stringify({
           data: data,
           timestamp: Date.now(),
-        })
+        }),
       );
     } catch (err) {
       console.error("AI Error:", err);
@@ -631,7 +655,7 @@ const InventoryPage = ({ onNavigate }) => {
     material: "",
     care: "",
     origin: "",
-    imageUrl: ""
+    imageUrl: "",
   });
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(null);
 
@@ -647,11 +671,14 @@ const InventoryPage = ({ onNavigate }) => {
       }
 
       try {
-        const response = await fetch("http://localhost:8000/products/my", {
-          headers: {
-            Authorization: `Bearer ${token}`,
+        const response = await fetch(
+          "https://aistylist-fuoi.onrender.com/products/my",
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
           },
-        });
+        );
 
         if (!response.ok) throw new Error("Failed to fetch inventory");
 
@@ -685,7 +712,7 @@ const InventoryPage = ({ onNavigate }) => {
       material: item.other_info?.material || "",
       care: item.other_info?.care || "",
       origin: item.other_info?.origin || "",
-      imageUrl: item.other_info?.imageUrl || ""
+      imageUrl: item.other_info?.imageUrl || "",
     });
   };
 
@@ -701,7 +728,7 @@ const InventoryPage = ({ onNavigate }) => {
       material: "",
       care: "",
       origin: "",
-      imageUrl: ""
+      imageUrl: "",
     });
   };
 
@@ -714,29 +741,37 @@ const InventoryPage = ({ onNavigate }) => {
         price: parseFloat(editData.price),
         quantity: parseInt(editData.quantity),
         category: editData.category,
-        tags: editData.tags.split(",").map(t => t.trim()).filter(t => t),
+        tags: editData.tags
+          .split(",")
+          .map((t) => t.trim())
+          .filter((t) => t),
         other_info: {
           material: editData.material,
           care: editData.care,
           origin: editData.origin,
-          imageUrl: editData.imageUrl
-        }
+          imageUrl: editData.imageUrl,
+        },
       };
 
-      const response = await fetch(`http://localhost:8000/products/${productId}`, {
-        method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
+      const response = await fetch(
+        `https://aistylist-fuoi.onrender.com/products/${productId}`,
+        {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify(payload),
         },
-        body: JSON.stringify(payload),
-      });
+      );
 
       if (!response.ok) throw new Error("Failed to update product");
 
       const updatedProduct = await response.json();
       // Instantly update the UI with the response from backend
-      setProducts(products.map(p => p.id === productId ? updatedProduct : p));
+      setProducts(
+        products.map((p) => (p.id === productId ? updatedProduct : p)),
+      );
       setEditingId(null);
     } catch (error) {
       console.error("Error updating product:", error);
@@ -747,17 +782,20 @@ const InventoryPage = ({ onNavigate }) => {
   const handleDelete = async (productId) => {
     try {
       const token = localStorage.getItem("token");
-      const response = await fetch(`http://localhost:8000/products/${productId}`, {
-        method: "DELETE",
-        headers: {
-          Authorization: `Bearer ${token}`,
+      const response = await fetch(
+        `https://aistylist-fuoi.onrender.com/products/${productId}`,
+        {
+          method: "DELETE",
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
         },
-      });
+      );
 
       if (!response.ok) throw new Error("Failed to delete product");
 
       // Instantly remove from UI
-      setProducts(products.filter(p => p.id !== productId));
+      setProducts(products.filter((p) => p.id !== productId));
       setShowDeleteConfirm(null);
     } catch (error) {
       console.error("Error deleting product:", error);
@@ -793,8 +831,13 @@ const InventoryPage = ({ onNavigate }) => {
                 <PackageIcon className="h-12 w-12 text-zinc-600" />
               </div>
               <h3 className="text-xl font-semibold">No Products Yet</h3>
-              <p className="text-zinc-400 text-center max-w-md">Start by adding your first product to your inventory.</p>
-              <Button onClick={() => onNavigate('addProduct')} className="mt-4 bg-blue-600 hover:bg-blue-700">
+              <p className="text-zinc-400 text-center max-w-md">
+                Start by adding your first product to your inventory.
+              </p>
+              <Button
+                onClick={() => onNavigate("addProduct")}
+                className="mt-4 bg-blue-600 hover:bg-blue-700"
+              >
                 + Add Product
               </Button>
             </div>
@@ -803,14 +846,16 @@ const InventoryPage = ({ onNavigate }) => {
               {products.map((item) => {
                 const status = getStatus(item.quantity);
                 const isEditing = editingId === item.id;
-                
+
                 return (
                   <Card key={item.id} className="overflow-hidden">
                     {isEditing ? (
                       // Edit Form
                       <div className="p-6 space-y-6">
                         <div className="flex items-center justify-between border-b border-zinc-800 pb-4">
-                          <h3 className="text-lg font-semibold">Edit Product</h3>
+                          <h3 className="text-lg font-semibold">
+                            Edit Product
+                          </h3>
                           <button
                             onClick={handleCancelEdit}
                             className="text-zinc-400 hover:text-zinc-50"
@@ -826,18 +871,30 @@ const InventoryPage = ({ onNavigate }) => {
                             <Input
                               id="edit-name"
                               value={editData.name}
-                              onChange={(e) => setEditData({ ...editData, name: e.target.value })}
+                              onChange={(e) =>
+                                setEditData({
+                                  ...editData,
+                                  name: e.target.value,
+                                })
+                              }
                               className="mt-1"
                             />
                           </div>
 
                           {/* Description */}
                           <div className="md:col-span-2">
-                            <Label htmlFor="edit-description">Description</Label>
+                            <Label htmlFor="edit-description">
+                              Description
+                            </Label>
                             <Textarea
                               id="edit-description"
                               value={editData.description}
-                              onChange={(e) => setEditData({ ...editData, description: e.target.value })}
+                              onChange={(e) =>
+                                setEditData({
+                                  ...editData,
+                                  description: e.target.value,
+                                })
+                              }
                               className="mt-1"
                               rows={3}
                             />
@@ -851,7 +908,12 @@ const InventoryPage = ({ onNavigate }) => {
                               type="number"
                               step="0.01"
                               value={editData.price}
-                              onChange={(e) => setEditData({ ...editData, price: e.target.value })}
+                              onChange={(e) =>
+                                setEditData({
+                                  ...editData,
+                                  price: e.target.value,
+                                })
+                              }
                               className="mt-1"
                             />
                           </div>
@@ -863,7 +925,12 @@ const InventoryPage = ({ onNavigate }) => {
                               id="edit-quantity"
                               type="number"
                               value={editData.quantity}
-                              onChange={(e) => setEditData({ ...editData, quantity: e.target.value })}
+                              onChange={(e) =>
+                                setEditData({
+                                  ...editData,
+                                  quantity: e.target.value,
+                                })
+                              }
                               className="mt-1"
                             />
                           </div>
@@ -874,18 +941,30 @@ const InventoryPage = ({ onNavigate }) => {
                             <Input
                               id="edit-category"
                               value={editData.category}
-                              onChange={(e) => setEditData({ ...editData, category: e.target.value })}
+                              onChange={(e) =>
+                                setEditData({
+                                  ...editData,
+                                  category: e.target.value,
+                                })
+                              }
                               className="mt-1"
                             />
                           </div>
 
                           {/* Tags */}
                           <div>
-                            <Label htmlFor="edit-tags">Tags (comma-separated)</Label>
+                            <Label htmlFor="edit-tags">
+                              Tags (comma-separated)
+                            </Label>
                             <Input
                               id="edit-tags"
                               value={editData.tags}
-                              onChange={(e) => setEditData({ ...editData, tags: e.target.value })}
+                              onChange={(e) =>
+                                setEditData({
+                                  ...editData,
+                                  tags: e.target.value,
+                                })
+                              }
                               className="mt-1"
                               placeholder="casual, cotton, summer"
                             />
@@ -897,7 +976,12 @@ const InventoryPage = ({ onNavigate }) => {
                             <Input
                               id="edit-material"
                               value={editData.material}
-                              onChange={(e) => setEditData({ ...editData, material: e.target.value })}
+                              onChange={(e) =>
+                                setEditData({
+                                  ...editData,
+                                  material: e.target.value,
+                                })
+                              }
                               className="mt-1"
                             />
                           </div>
@@ -908,7 +992,12 @@ const InventoryPage = ({ onNavigate }) => {
                             <Input
                               id="edit-origin"
                               value={editData.origin}
-                              onChange={(e) => setEditData({ ...editData, origin: e.target.value })}
+                              onChange={(e) =>
+                                setEditData({
+                                  ...editData,
+                                  origin: e.target.value,
+                                })
+                              }
                               className="mt-1"
                             />
                           </div>
@@ -919,7 +1008,12 @@ const InventoryPage = ({ onNavigate }) => {
                             <Input
                               id="edit-care"
                               value={editData.care}
-                              onChange={(e) => setEditData({ ...editData, care: e.target.value })}
+                              onChange={(e) =>
+                                setEditData({
+                                  ...editData,
+                                  care: e.target.value,
+                                })
+                              }
                               className="mt-1"
                             />
                           </div>
@@ -930,7 +1024,12 @@ const InventoryPage = ({ onNavigate }) => {
                             <Input
                               id="edit-imageUrl"
                               value={editData.imageUrl}
-                              onChange={(e) => setEditData({ ...editData, imageUrl: e.target.value })}
+                              onChange={(e) =>
+                                setEditData({
+                                  ...editData,
+                                  imageUrl: e.target.value,
+                                })
+                              }
                               className="mt-1"
                             />
                           </div>
@@ -974,32 +1073,56 @@ const InventoryPage = ({ onNavigate }) => {
                         <div className="flex-1 p-6">
                           <div className="flex justify-between items-start mb-4">
                             <div>
-                              <h3 className="text-xl font-semibold mb-1">{item.name}</h3>
-                              <p className="text-sm text-zinc-400">{item.category}</p>
+                              <h3 className="text-xl font-semibold mb-1">
+                                {item.name}
+                              </h3>
+                              <p className="text-sm text-zinc-400">
+                                {item.category}
+                              </p>
                             </div>
-                            <span className={`px-3 py-1 rounded-full text-sm ${status.color} bg-zinc-800`}>
+                            <span
+                              className={`px-3 py-1 rounded-full text-sm ${status.color} bg-zinc-800`}
+                            >
                               {status.label}
                             </span>
                           </div>
 
-                          <p className="text-zinc-300 mb-4 line-clamp-2">{item.description}</p>
+                          <p className="text-zinc-300 mb-4 line-clamp-2">
+                            {item.description}
+                          </p>
 
                           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
                             <div>
-                              <p className="text-xs text-zinc-500 mb-1">Price</p>
-                              <p className="text-lg font-semibold">₹{item.price}</p>
+                              <p className="text-xs text-zinc-500 mb-1">
+                                Price
+                              </p>
+                              <p className="text-lg font-semibold">
+                                ₹{item.price}
+                              </p>
                             </div>
                             <div>
-                              <p className="text-xs text-zinc-500 mb-1">Stock</p>
-                              <p className="text-lg font-semibold">{item.quantity}</p>
+                              <p className="text-xs text-zinc-500 mb-1">
+                                Stock
+                              </p>
+                              <p className="text-lg font-semibold">
+                                {item.quantity}
+                              </p>
                             </div>
                             <div>
-                              <p className="text-xs text-zinc-500 mb-1">Material</p>
-                              <p className="text-sm">{item.other_info?.material || "N/A"}</p>
+                              <p className="text-xs text-zinc-500 mb-1">
+                                Material
+                              </p>
+                              <p className="text-sm">
+                                {item.other_info?.material || "N/A"}
+                              </p>
                             </div>
                             <div>
-                              <p className="text-xs text-zinc-500 mb-1">Origin</p>
-                              <p className="text-sm">{item.other_info?.origin || "N/A"}</p>
+                              <p className="text-xs text-zinc-500 mb-1">
+                                Origin
+                              </p>
+                              <p className="text-sm">
+                                {item.other_info?.origin || "N/A"}
+                              </p>
                             </div>
                           </div>
 
@@ -1049,7 +1172,8 @@ const InventoryPage = ({ onNavigate }) => {
             <CardHeader>
               <CardTitle>Confirm Deletion</CardTitle>
               <CardDescription>
-                Are you sure you want to delete this product? This action cannot be undone.
+                Are you sure you want to delete this product? This action cannot
+                be undone.
               </CardDescription>
             </CardHeader>
             <CardContent className="flex gap-3">
@@ -1126,14 +1250,17 @@ const AddProductPage = ({ onNavigate }) => {
         },
       };
 
-      const response = await fetch("http://localhost:8000/products/", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
+      const response = await fetch(
+        "https://aistylist-fuoi.onrender.com/products/",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify(payload),
         },
-        body: JSON.stringify(payload),
-      });
+      );
 
       const data = await response.json();
 
@@ -1284,11 +1411,13 @@ const AddProductPage = ({ onNavigate }) => {
             </div>
 
             {message && (
-              <div className={`p-4 rounded-md border ${
-                message.startsWith("Error")
-                  ? "bg-red-900/20 border-red-800 text-red-200"
-                  : "bg-green-900/20 border-green-800 text-green-200"
-              }`}>
+              <div
+                className={`p-4 rounded-md border ${
+                  message.startsWith("Error")
+                    ? "bg-red-900/20 border-red-800 text-red-200"
+                    : "bg-green-900/20 border-green-800 text-green-200"
+                }`}
+              >
                 {message}
               </div>
             )}
@@ -1325,18 +1454,25 @@ const OrdersPage = ({ onNavigate }) => {
     setIsLoading(true);
     try {
       console.log("Fetching orders from retailer endpoint...");
-      const response = await fetch("http://localhost:8000/orders/retailer", {
-        headers: {
-          Authorization: `Bearer ${token}`,
+      const response = await fetch(
+        "https://aistylist-fuoi.onrender.com/orders/retailer",
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
         },
-      });
+      );
 
       console.log("Response status:", response.status);
-      
+
       if (!response.ok) {
         if (response.status === 403) {
-          console.error("403 Forbidden - You must be logged in as a RETAILER to view this page");
-          alert("Access Denied: You must be logged in as a retailer to view orders. Please log in with a retailer account.");
+          console.error(
+            "403 Forbidden - You must be logged in as a RETAILER to view this page",
+          );
+          alert(
+            "Access Denied: You must be logged in as a retailer to view orders. Please log in with a retailer account.",
+          );
           setIsLoading(false);
           return;
         }
@@ -1372,30 +1508,33 @@ const OrdersPage = ({ onNavigate }) => {
 
     setUpdatingOrderId(orderId);
     try {
-      const response = await fetch(`http://localhost:8000/orders/${orderId}/status`, {
-        method: 'PUT',
-        headers: {
-          'Authorization': `Bearer ${token}`,
-          'Content-Type': 'application/json',
+      const response = await fetch(
+        `https://aistylist-fuoi.onrender.com/orders/${orderId}/status`,
+        {
+          method: "PUT",
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ status: newStatus }),
         },
-        body: JSON.stringify({ status: newStatus }),
-      });
+      );
 
       if (!response.ok) {
         const errorData = await response.json();
-        throw new Error(errorData.detail || 'Failed to update status');
+        throw new Error(errorData.detail || "Failed to update status");
       }
 
       const updatedOrder = await response.json();
-      
+
       // Update local state
-      setOrders(prevOrders => 
-        prevOrders.map(order => 
-          order.id === orderId ? updatedOrder : order
-        )
+      setOrders((prevOrders) =>
+        prevOrders.map((order) =>
+          order.id === orderId ? updatedOrder : order,
+        ),
       );
 
-      alert(`Order status updated to ${newStatus.replace('_', ' ')}`);
+      alert(`Order status updated to ${newStatus.replace("_", " ")}`);
     } catch (error) {
       console.error("Error updating order status:", error);
       alert(`Failed to update status: ${error.message}`);
@@ -1406,12 +1545,12 @@ const OrdersPage = ({ onNavigate }) => {
 
   const getNextStatus = (currentStatus) => {
     // Normalize status to match backend enum format (with underscores)
-    const normalized = currentStatus?.toLowerCase().replace(/\s+/g, '_');
-    
+    const normalized = currentStatus?.toLowerCase().replace(/\s+/g, "_");
+
     const statusFlow = {
-      'processing': 'in_transit',
-      'in_transit': 'out_for_delivery',
-      'out_for_delivery': 'delivered',
+      processing: "in_transit",
+      in_transit: "out_for_delivery",
+      out_for_delivery: "delivered",
     };
     return statusFlow[normalized] || null;
   };
@@ -1419,11 +1558,11 @@ const OrdersPage = ({ onNavigate }) => {
   const getStatusButtonText = (currentStatus) => {
     const nextStatus = getNextStatus(currentStatus);
     if (!nextStatus) return null;
-    
+
     const labels = {
-      'in_transit': 'Mark In Transit',
-      'out_for_delivery': 'Mark Out for Delivery',
-      'delivered': 'Mark Delivered',
+      in_transit: "Mark In Transit",
+      out_for_delivery: "Mark Out for Delivery",
+      delivered: "Mark Delivered",
     };
     return labels[nextStatus];
   };
@@ -1433,7 +1572,7 @@ const OrdersPage = ({ onNavigate }) => {
   }, []);
 
   const getStatusChipClasses = (status) => {
-    const normalizedStatus = status?.toLowerCase() || '';
+    const normalizedStatus = status?.toLowerCase() || "";
     switch (normalizedStatus) {
       case "processing":
         return "bg-blue-900 text-blue-200";
@@ -1454,15 +1593,25 @@ const OrdersPage = ({ onNavigate }) => {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-bold">Order Management</h1>
-        <Button 
-          variant="outline" 
+        <Button
+          variant="outline"
           size="sm"
           onClick={fetchOrders}
           disabled={isLoading}
           className="gap-2"
         >
-          <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          <svg
+            className="h-4 w-4"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
+            />
           </svg>
           {isLoading ? "Refreshing..." : "Refresh"}
         </Button>
@@ -1483,8 +1632,11 @@ const OrdersPage = ({ onNavigate }) => {
                 <PackageIcon className="h-12 w-12 text-zinc-600" />
               </div>
               <h3 className="text-xl font-semibold">No Orders Yet</h3>
-              <p className="text-zinc-400 text-center max-w-md">Orders from customers will appear here once they purchase your products.</p>
-              <Button onClick={() => onNavigate('inventory')} className="mt-4">
+              <p className="text-zinc-400 text-center max-w-md">
+                Orders from customers will appear here once they purchase your
+                products.
+              </p>
+              <Button onClick={() => onNavigate("inventory")} className="mt-4">
                 View Inventory
               </Button>
             </div>
@@ -1503,52 +1655,65 @@ const OrdersPage = ({ onNavigate }) => {
                       <th className="p-2 lg:p-4">Action</th>
                     </tr>
                   </thead>
-                <tbody>
-                  {orders.map((order) => {
-                    const nextStatus = getNextStatus(order.status);
-                    const buttonText = getStatusButtonText(order.status);
-                    
-                    return (
-                      <tr key={order.id} className="border-b border-zinc-800">
-                        <td className="p-2 lg:p-4">#{order.orderId}</td>
-                        <td className="p-2 lg:p-4">
-                          {order.customerInfo?.fullName || "Guest"}
-                        </td>
-                        <td className="p-2 lg:p-4">
-                          {new Date(order.orderDate).toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata' })}
-                        </td>
-                        <td className="p-2 lg:p-4">
-                          ₹{order.total.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-                        </td>
-                        <td className="p-2 lg:p-4">
-                          <span
-                            className={`rounded-full px-2 py-0.5 text-xs font-medium ${getStatusChipClasses(
-                              order.status
-                            )}`}
-                          >
-                            {order.status}
-                          </span>
-                        </td>
-                        <td className="p-2 lg:p-4">
-                          {buttonText && (
-                            <Button
-                              size="sm"
-                              variant="outline"
-                              onClick={() => updateOrderStatus(order.id, nextStatus)}
-                              disabled={updatingOrderId === order.id}
+                  <tbody>
+                    {orders.map((order) => {
+                      const nextStatus = getNextStatus(order.status);
+                      const buttonText = getStatusButtonText(order.status);
+
+                      return (
+                        <tr key={order.id} className="border-b border-zinc-800">
+                          <td className="p-2 lg:p-4">#{order.orderId}</td>
+                          <td className="p-2 lg:p-4">
+                            {order.customerInfo?.fullName || "Guest"}
+                          </td>
+                          <td className="p-2 lg:p-4">
+                            {new Date(order.orderDate).toLocaleDateString(
+                              "en-IN",
+                              { timeZone: "Asia/Kolkata" },
+                            )}
+                          </td>
+                          <td className="p-2 lg:p-4">
+                            ₹
+                            {order.total.toLocaleString("en-IN", {
+                              minimumFractionDigits: 2,
+                              maximumFractionDigits: 2,
+                            })}
+                          </td>
+                          <td className="p-2 lg:p-4">
+                            <span
+                              className={`rounded-full px-2 py-0.5 text-xs font-medium ${getStatusChipClasses(
+                                order.status,
+                              )}`}
                             >
-                              {updatingOrderId === order.id ? 'Updating...' : buttonText}
-                            </Button>
-                          )}
-                          {!buttonText && (
-                            <span className="text-zinc-500 text-sm">Complete</span>
-                          )}
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
+                              {order.status}
+                            </span>
+                          </td>
+                          <td className="p-2 lg:p-4">
+                            {buttonText && (
+                              <Button
+                                size="sm"
+                                variant="outline"
+                                onClick={() =>
+                                  updateOrderStatus(order.id, nextStatus)
+                                }
+                                disabled={updatingOrderId === order.id}
+                              >
+                                {updatingOrderId === order.id
+                                  ? "Updating..."
+                                  : buttonText}
+                              </Button>
+                            )}
+                            {!buttonText && (
+                              <span className="text-zinc-500 text-sm">
+                                Complete
+                              </span>
+                            )}
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
               </div>
 
               {/* Mobile Card View */}
@@ -1556,37 +1721,46 @@ const OrdersPage = ({ onNavigate }) => {
                 {orders.map((order) => {
                   const nextStatus = getNextStatus(order.status);
                   const buttonText = getStatusButtonText(order.status);
-                  
+
                   return (
                     <Card key={order.id} className="bg-zinc-800/50">
                       <CardHeader className="p-4">
                         <div className="flex items-start justify-between mb-2">
                           <div className="flex-1">
-                            <CardTitle className="text-lg">#{order.orderId}</CardTitle>
+                            <CardTitle className="text-lg">
+                              #{order.orderId}
+                            </CardTitle>
                           </div>
                           <span
                             className={`rounded-full px-3 py-1 text-xs font-medium whitespace-nowrap ml-2 ${getStatusChipClasses(
-                              order.status
+                              order.status,
                             )}`}
                           >
                             {order.status}
                           </span>
                         </div>
                         <CardDescription>
-                          {order.customerInfo?.fullName || 'Guest'}
+                          {order.customerInfo?.fullName || "Guest"}
                         </CardDescription>
                       </CardHeader>
                       <CardContent className="p-4 pt-0 space-y-2">
                         <div className="flex justify-between">
                           <span className="text-zinc-400">Date:</span>
                           <span className="font-medium">
-                            {new Date(order.orderDate).toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata' })}
+                            {new Date(order.orderDate).toLocaleDateString(
+                              "en-IN",
+                              { timeZone: "Asia/Kolkata" },
+                            )}
                           </span>
                         </div>
                         <div className="flex justify-between">
                           <span className="text-zinc-400">Total:</span>
                           <span className="font-medium text-lg">
-                            ₹{order.total.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                            ₹
+                            {order.total.toLocaleString("en-IN", {
+                              minimumFractionDigits: 2,
+                              maximumFractionDigits: 2,
+                            })}
                           </span>
                         </div>
                         {buttonText && (
@@ -1594,10 +1768,14 @@ const OrdersPage = ({ onNavigate }) => {
                             variant="outline"
                             size="sm"
                             className="w-full mt-4"
-                            onClick={() => updateOrderStatus(order.id, nextStatus)}
+                            onClick={() =>
+                              updateOrderStatus(order.id, nextStatus)
+                            }
                             disabled={updatingOrderId === order.id}
                           >
-                            {updatingOrderId === order.id ? 'Updating...' : buttonText}
+                            {updatingOrderId === order.id
+                              ? "Updating..."
+                              : buttonText}
                           </Button>
                         )}
                         {!buttonText && (
@@ -1659,16 +1837,22 @@ function RetailerPortalContent() {
       <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
         <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20"></div>
       </div>
-      
+
       {/* --- Navbar --- */}
       <header className="sticky top-0 z-10 border-b border-zinc-800 bg-gradient-to-r from-zinc-950 via-zinc-900 to-zinc-950 backdrop-blur-xl bg-opacity-90 shadow-lg">
         <div className="flex h-16 items-center justify-between px-6 md:px-10">
           <div className="flex items-center gap-6">
             <div className="flex items-center gap-3">
-              <img src="/Brand Logo.png" alt="Brand Logo" className="h-8 w-8 object-contain drop-shadow-lg" />
-              <span className="text-lg font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">AI Stylist</span>
+              <img
+                src="/Brand Logo.png"
+                alt="Brand Logo"
+                className="h-8 w-8 object-contain drop-shadow-lg"
+              />
+              <span className="text-lg font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+                AI Stylist
+              </span>
             </div>
-            
+
             {/* Navigation Items */}
             <nav className="hidden md:flex items-center gap-1">
               {navItems.map((item) => (
@@ -1676,8 +1860,8 @@ function RetailerPortalContent() {
                   key={item.id}
                   variant="ghost"
                   className={`transition-all ${
-                    activePage === item.id 
-                      ? "bg-zinc-800 text-zinc-50 font-semibold" 
+                    activePage === item.id
+                      ? "bg-zinc-800 text-zinc-50 font-semibold"
                       : "text-zinc-400 hover:text-zinc-50 hover:bg-zinc-800/50"
                   }`}
                   onClick={() => handleNavClick(item.id)}
@@ -1714,7 +1898,12 @@ function RetailerPortalContent() {
             </div>
 
             <Link to="/RetailerProfile">
-              <Button variant="ghost" size="icon" className="hover:bg-zinc-800" title="Profile">
+              <Button
+                variant="ghost"
+                size="icon"
+                className="hover:bg-zinc-800"
+                title="Profile"
+              >
                 <UserIcon className="h-5 w-5" />
               </Button>
             </Link>

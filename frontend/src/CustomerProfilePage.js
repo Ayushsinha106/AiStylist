@@ -94,9 +94,7 @@ const CardContent = ({ className = "", children, ...props }) => (
 // Helper component for displaying a detail
 const DetailRow = ({ label, value }) => (
   <div className="flex justify-between py-2 text-sm border-b border-zinc-800/50 last:border-0">
-    <span className="text-zinc-400">
-      {label}
-    </span>
+    <span className="text-zinc-400">{label}</span>
     <span className="font-semibold text-zinc-100">{value}</span>
   </div>
 );
@@ -115,13 +113,16 @@ function CustomerProfilePageContent({ onNavigate, onLogout }) {
       }
 
       try {
-        const response = await fetch("http://localhost:8000/customer/profile", {
-          method: "GET",
-          headers: {
-            Authorization: `Bearer ${token}`,
-            "Content-Type": "application/json",
+        const response = await fetch(
+          "https://aistylist-fuoi.onrender.com/customer/profile",
+          {
+            method: "GET",
+            headers: {
+              Authorization: `Bearer ${token}`,
+              "Content-Type": "application/json",
+            },
           },
-        });
+        );
 
         if (!response.ok) {
           throw new Error("Failed to fetch profile data");
@@ -158,7 +159,7 @@ function CustomerProfilePageContent({ onNavigate, onLogout }) {
       <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
         <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20"></div>
       </div>
-      
+
       {/* Navbar */}
       <div className="relative z-10 flex-shrink-0 border-b border-zinc-800 bg-zinc-950/80 backdrop-blur-lg">
         <div className="container mx-auto px-4 py-3">
@@ -167,12 +168,26 @@ function CustomerProfilePageContent({ onNavigate, onLogout }) {
               variant="outline"
               size="sm"
               className="border-zinc-700 hover:border-blue-500/50 hover:bg-zinc-800 text-zinc-100"
-              onClick={() => onNavigate ? onNavigate('home') : window.location.href = '/#/CustomerHomePage'}
+              onClick={() =>
+                onNavigate
+                  ? onNavigate("home")
+                  : (window.location.href = "/#/CustomerHomePage")
+              }
             >
-                <svg className="w-4 h-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-                </svg>
-                Home
+              <svg
+                className="w-4 h-4 mr-1"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M10 19l-7-7m0 0l7-7m-7 7h18"
+                />
+              </svg>
+              Home
             </Button>
             <h2 className="absolute left-1/2 transform -translate-x-1/2 text-xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
               My Profile
@@ -187,14 +202,24 @@ function CustomerProfilePageContent({ onNavigate, onLogout }) {
                 } else {
                   localStorage.removeItem("token");
                   localStorage.removeItem("access_token");
-                  window.location.href = '/';
+                  window.location.href = "/";
                 }
               }}
             >
-                <svg className="w-4 h-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
-                </svg>
-                Logout
+              <svg
+                className="w-4 h-4 mr-1"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
+                />
+              </svg>
+              Logout
             </Button>
           </div>
         </div>
@@ -209,15 +234,40 @@ function CustomerProfilePageContent({ onNavigate, onLogout }) {
               <CardHeader className="border-b border-zinc-800 py-4">
                 <div className="flex items-center justify-between">
                   <CardTitle className="text-xl font-bold flex items-center gap-2">
-                    <svg className="w-5 h-5 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                    <svg
+                      className="w-5 h-5 text-blue-400"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+                      />
                     </svg>
                     Profile
                   </CardTitle>
-                  <Button asChild variant="outline" size="sm" className="border-blue-500/50 text-blue-400 hover:bg-blue-500/10 hover:text-blue-300">
+                  <Button
+                    asChild
+                    variant="outline"
+                    size="sm"
+                    className="border-blue-500/50 text-blue-400 hover:bg-blue-500/10 hover:text-blue-300"
+                  >
                     <Link to="/CustomerDetails">
-                      <svg className="w-4 h-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                      <svg
+                        className="w-4 h-4 mr-1"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
+                        />
                       </svg>
                       Edit
                     </Link>
@@ -257,7 +307,9 @@ function CustomerProfilePageContent({ onNavigate, onLogout }) {
                 <div className="space-y-3 mt-6">
                   <h4 className="font-semibold text-zinc-300 flex items-center gap-2">
                     Measurements
-                    <span className="text-xs text-zinc-500 font-normal">(inches)</span>
+                    <span className="text-xs text-zinc-500 font-normal">
+                      (inches)
+                    </span>
                   </h4>
                   <div className="bg-zinc-900/50 rounded-lg p-3 border border-zinc-800/50 backdrop-blur-sm">
                     <div className="grid md:grid-cols-3 gap-x-6">

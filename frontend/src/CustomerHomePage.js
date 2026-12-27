@@ -284,7 +284,9 @@ export default function CustomerHomePage() {
     const fetchProducts = async () => {
       try {
         // Try fetching from backend
-        const response = await fetch("http://localhost:8000/products/");
+        const response = await fetch(
+          "https://aistylist-fuoi.onrender.com/products/",
+        );
         if (!response.ok) {
           throw new Error("Failed to fetch products");
         }

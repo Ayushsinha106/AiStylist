@@ -1,7 +1,19 @@
 import React, { useState, useEffect } from "react";
 import { productsAPI } from "../api";
 
-export const HomePage = ({ onNavigate, allProducts, trendingIds, cartCount, onCartClick, onOrdersClick, onQuickChat, Input, Button, ProductCard, AppHeader }) => {
+export const HomePage = ({
+  onNavigate,
+  allProducts,
+  trendingIds,
+  cartCount,
+  onCartClick,
+  onOrdersClick,
+  onQuickChat,
+  Input,
+  Button,
+  ProductCard,
+  AppHeader,
+}) => {
   const [quickChatInput, setQuickChatInput] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
   const [activeSearchQuery, setActiveSearchQuery] = useState(""); // The query actually being searched
@@ -14,25 +26,37 @@ export const HomePage = ({ onNavigate, allProducts, trendingIds, cartCount, onCa
   const [currentView, setCurrentView] = useState("home"); // 'home' or 'search'
 
   // Available categories
-  const categories = ["Clothing", "Shoes", "Accessories", "Electronics", "Home & Garden", "Sports"];
+  const categories = [
+    "Clothing",
+    "Shoes",
+    "Accessories",
+    "Electronics",
+    "Home & Garden",
+    "Sports",
+  ];
 
   // Manual search function - only runs when user clicks search or presses Enter
   const performSearch = async () => {
     // If no search query but has filters, allow search
     // If completely empty, show all products or go back to home
-    if (searchQuery.trim() === "" && !selectedCategory && !priceRange.min && !priceRange.max) {
+    if (
+      searchQuery.trim() === "" &&
+      !selectedCategory &&
+      !priceRange.min &&
+      !priceRange.max
+    ) {
       // Show all products when search is empty
       setCurrentView("search");
       setActiveSearchQuery("All Products");
       setIsSearching(true);
       setIsLoading(true);
-      
+
       try {
         // Fetch all products when no search criteria
         const results = await productsAPI.getAllProducts();
         console.log("All products:", results);
-        
-        const transformedResults = results.map(item => {
+
+        const transformedResults = results.map((item) => {
           const otherInfo = item.other_info || {};
           return {
             id: String(item.id),
@@ -46,12 +70,15 @@ export const HomePage = ({ onNavigate, allProducts, trendingIds, cartCount, onCa
             material: otherInfo.material,
             care: otherInfo.care,
             origin: otherInfo.origin,
-            imageUrl: otherInfo.imageUrl || `https://placehold.co/400x400/333/white?text=${encodeURIComponent(item.name)}`,
-            aiReviewSummary: otherInfo.aiReviewSummary || "No AI summary available yet.",
+            imageUrl:
+              otherInfo.imageUrl ||
+              `https://placehold.co/400x400/333/white?text=${encodeURIComponent(item.name)}`,
+            aiReviewSummary:
+              otherInfo.aiReviewSummary || "No AI summary available yet.",
             reviews: otherInfo.reviews || [],
           };
         });
-        
+
         setSearchResults(transformedResults);
         setIsLoading(false);
       } catch (error) {
@@ -67,21 +94,25 @@ export const HomePage = ({ onNavigate, allProducts, trendingIds, cartCount, onCa
     setActiveSearchQuery(searchQuery || "Filtered Products");
     setIsSearching(true);
     setIsLoading(true);
-    
+
     try {
-      console.log("Searching with:", { searchQuery, selectedCategory, priceRange });
+      console.log("Searching with:", {
+        searchQuery,
+        selectedCategory,
+        priceRange,
+      });
       const results = await productsAPI.searchProducts(
         searchQuery,
         selectedCategory || null,
         priceRange.min ? parseFloat(priceRange.min) : null,
-        priceRange.max ? parseFloat(priceRange.max) : null
+        priceRange.max ? parseFloat(priceRange.max) : null,
       );
 
       console.log("Search results:", results);
       console.log("Search results length:", results.length);
 
       // Transform results to match the frontend format
-      const transformedResults = results.map(item => {
+      const transformedResults = results.map((item) => {
         const otherInfo = item.other_info || {};
         return {
           id: String(item.id),
@@ -95,8 +126,11 @@ export const HomePage = ({ onNavigate, allProducts, trendingIds, cartCount, onCa
           material: otherInfo.material,
           care: otherInfo.care,
           origin: otherInfo.origin,
-          imageUrl: otherInfo.imageUrl || `https://placehold.co/400x400/333/white?text=${encodeURIComponent(item.name)}`,
-          aiReviewSummary: otherInfo.aiReviewSummary || "No AI summary available yet.",
+          imageUrl:
+            otherInfo.imageUrl ||
+            `https://placehold.co/400x400/333/white?text=${encodeURIComponent(item.name)}`,
+          aiReviewSummary:
+            otherInfo.aiReviewSummary || "No AI summary available yet.",
           reviews: otherInfo.reviews || [],
         };
       });
@@ -108,7 +142,9 @@ export const HomePage = ({ onNavigate, allProducts, trendingIds, cartCount, onCa
     } catch (error) {
       console.error("Error searching products:", error);
       console.error("Error details:", error.message);
-      alert(`Search Error: ${error.message}\n\nPlease make sure the backend server is running on http://localhost:8000`);
+      alert(
+        `Search Error: ${error.message}\n\nPlease make sure the backend server is running on https://aistylist-fuoi.onrender.com`,
+      );
       setSearchResults([]);
       setIsLoading(false);
       // Keep isSearching true so we stay on search results page and show error
@@ -153,14 +189,17 @@ export const HomePage = ({ onNavigate, allProducts, trendingIds, cartCount, onCa
     setCurrentView("home");
   };
 
-  const productsToDisplay = currentView === "search" ? searchResults : trendingIds.map(id => allProducts[id]).filter(Boolean);
+  const productsToDisplay =
+    currentView === "search"
+      ? searchResults
+      : trendingIds.map((id) => allProducts[id]).filter(Boolean);
 
   return (
     <div className="flex min-h-screen flex-col bg-transparent">
-      <AppHeader 
-        onNavigate={onNavigate} 
-        cartCount={cartCount} 
-        onCartClick={onCartClick} 
+      <AppHeader
+        onNavigate={onNavigate}
+        cartCount={cartCount}
+        onCartClick={onCartClick}
         onOrdersClick={onOrdersClick}
         showSearch={true}
         searchQuery={searchQuery}
@@ -193,7 +232,9 @@ export const HomePage = ({ onNavigate, allProducts, trendingIds, cartCount, onCa
                 <Button
                   variant="outline"
                   size="sm"
-                  onClick={() => handleQuickPrompt("I need an outfit for next week")}
+                  onClick={() =>
+                    handleQuickPrompt("I need an outfit for next week")
+                  }
                   className="hover:border-blue-500 hover:text-blue-400 hover:shadow-lg hover:shadow-blue-500/20"
                 >
                   👔 Outfit for next week?
@@ -201,7 +242,9 @@ export const HomePage = ({ onNavigate, allProducts, trendingIds, cartCount, onCa
                 <Button
                   variant="outline"
                   size="sm"
-                  onClick={() => handleQuickPrompt("Show me casual wear options")}
+                  onClick={() =>
+                    handleQuickPrompt("Show me casual wear options")
+                  }
                   className="hover:border-purple-500 hover:text-purple-400 hover:shadow-lg hover:shadow-purple-500/20"
                 >
                   👕 Casual wear
@@ -209,7 +252,9 @@ export const HomePage = ({ onNavigate, allProducts, trendingIds, cartCount, onCa
                 <Button
                   variant="outline"
                   size="sm"
-                  onClick={() => handleQuickPrompt("What's trending right now?")}
+                  onClick={() =>
+                    handleQuickPrompt("What's trending right now?")
+                  }
                   className="hover:border-pink-500 hover:text-pink-400 hover:shadow-lg hover:shadow-pink-500/20"
                 >
                   🔥 What's trending?
@@ -240,7 +285,9 @@ export const HomePage = ({ onNavigate, allProducts, trendingIds, cartCount, onCa
               </h2>
               {trendingIds.length === 0 ? (
                 <div className="text-zinc-500 py-10 text-center">
-                  {Object.keys(allProducts).length === 0 ? "No products available." : "Loading products..."}
+                  {Object.keys(allProducts).length === 0
+                    ? "No products available."
+                    : "Loading products..."}
                 </div>
               ) : (
                 <div className="grid grid-cols-2 gap-6 md:grid-cols-4">
@@ -268,26 +315,38 @@ export const HomePage = ({ onNavigate, allProducts, trendingIds, cartCount, onCa
                 ← Back to Home
               </Button>
             </div>
-            
+
             <div>
               <h2 className="mb-6 text-3xl font-bold bg-gradient-to-r from-green-400 to-blue-400 bg-clip-text text-transparent flex items-center gap-2">
-                <span className="text-3xl">🔍</span> Search Results {!isLoading && `(${productsToDisplay.length})`}
+                <span className="text-3xl">🔍</span> Search Results{" "}
+                {!isLoading && `(${productsToDisplay.length})`}
               </h2>
-              
 
               {isLoading ? (
                 <div className="text-zinc-400 py-16 text-center">
                   <div className="relative inline-block">
                     <div className="animate-spin h-12 w-12 border-4 border-zinc-700 border-t-blue-500 rounded-full mb-4 shadow-lg shadow-blue-500/50"></div>
-                    <div className="absolute inset-0 h-12 w-12 border-4 border-transparent border-t-purple-500 rounded-full animate-spin" style={{animationDirection: 'reverse', animationDuration: '1s'}}></div>
+                    <div
+                      className="absolute inset-0 h-12 w-12 border-4 border-transparent border-t-purple-500 rounded-full animate-spin"
+                      style={{
+                        animationDirection: "reverse",
+                        animationDuration: "1s",
+                      }}
+                    ></div>
                   </div>
-                  <div className="text-lg font-medium">Searching products...</div>
+                  <div className="text-lg font-medium">
+                    Searching products...
+                  </div>
                 </div>
               ) : productsToDisplay.length === 0 ? (
                 <div className="text-zinc-400 py-16 text-center">
                   <div className="text-8xl mb-6 animate-bounce">🔍</div>
-                  <div className="text-2xl font-bold mb-3 bg-gradient-to-r from-zinc-400 to-zinc-500 bg-clip-text text-transparent">No products found</div>
-                  <div className="text-base opacity-70">Try adjusting your search or filters</div>
+                  <div className="text-2xl font-bold mb-3 bg-gradient-to-r from-zinc-400 to-zinc-500 bg-clip-text text-transparent">
+                    No products found
+                  </div>
+                  <div className="text-base opacity-70">
+                    Try adjusting your search or filters
+                  </div>
                 </div>
               ) : (
                 <div className="grid grid-cols-2 gap-6 md:grid-cols-4">
